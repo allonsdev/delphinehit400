@@ -1,0 +1,460 @@
+{% load static %}
+{% load static i18n %}
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Smart Pig Farming</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
+    <meta content="TaniaTech" name="author" />
+    <base href="{% static '/' %}">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <!-- VENDOR CSS -->
+    <link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/vendor/font-awesome/css/font-awesome.min.css">
+
+    <link rel="stylesheet" href="assets/vendor/jquery-datatable/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" href="assets/vendor/jquery-datatable/fixedeader/dataTables.fixedcolumns.bootstrap4.min.css">
+    <link rel="stylesheet" href="assets/vendor/jquery-datatable/fixedeader/dataTables.fixedheader.bootstrap4.min.css">
+    <link rel="stylesheet" href="assets/vendor/sweetalert/sweetalert.css" />
+
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/color_skins.css">
+    <style>
+        td.details-control {
+            background: url('assets/images/details_open.png') no-repeat center center;
+            cursor: pointer;
+        }
+
+        tr.shown td.details-control {
+            background: url('assets/images/details_close.png') no-repeat center center;
+        }
+    </style>
+</head>
+
+<body class="theme-cyan">
+
+    <!-- Page Loader -->
+    <div class="page-loader-wrapper">
+        <div class="loader">
+            <div class="m-t-30"><img src="assets/images/logo-icon.svg" width="48" height="48" alt="Lucid"></div>
+            <p>Please wait...</p>
+        </div>
+    </div>
+    <!-- Overlay For Sidebars -->
+
+    <div id="wrapper">
+
+        <nav class="navbar navbar-fixed-top">
+            <div class="container-fluid">
+                <div class="navbar-btn">
+                    <button type="button" class="btn-toggle-offcanvas"><i class="lnr lnr-menu fa fa-bars"></i></button>
+                </div>
+
+                <div class="navbar-brand">
+                    <a href="/dashboard"><img src="assets/images/logo-white.svg" alt="Lucid Logo"
+                            class="img-responsive logo"></a>
+                </div>
+
+                <div class="navbar-right">
+                    <form id="navbar-search" class="navbar-form search-form">
+                        <input value="" class="form-control" placeholder="Search here..." type="text">
+                        <button type="button" class="btn btn-default"><i class="icon-magnifier"></i></button>
+                    </form>
+
+                    <div id="navbar-menu">
+                        <ul class="nav navbar-nav">
+                            <li>
+                             
+                            </li>
+                            <li>
+                           
+                            </li>
+                            <li>
+                        
+                            </li>
+                            <li>
+                              
+                            </li>
+                            <li class="dropdown">
+                             
+                                <ul class="dropdown-menu notifications">
+                                    <li class="header"><strong>You have 4 new Notifications</strong></li>
+                                    <li>
+                                        <a href="#">
+                                            <div class="media">
+                                                <div class="media-left">
+                                                    <i class="icon-info text-warning"></i>
+                                                </div>
+                                                <div class="media-body">
+                                                    <p class="text">Campaign <strong>Holiday Sale</strong> is nearly
+                                                        reach budget limit.</p>
+                                                    <span class="timestamp">10:00 AM Today</span>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#">
+                                            <div class="media">
+                                                <div class="media-left">
+                                                    <i class="icon-like text-success"></i>
+                                                </div>
+                                                <div class="media-body">
+                                                    <p class="text">Your New Campaign <strong>Holiday Sale</strong> is
+                                                        approved.</p>
+                                                    <span class="timestamp">11:30 AM Today</span>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#">
+                                            <div class="media">
+                                                <div class="media-left">
+                                                    <i class="icon-pie-chart text-info"></i>
+                                                </div>
+                                                <div class="media-body">
+                                                    <p class="text">Website visits from Twitter is 27% higher than last
+                                                        week.</p>
+                                                    <span class="timestamp">04:00 PM Today</span>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#">
+                                            <div class="media">
+                                                <div class="media-left">
+                                                    <i class="icon-info text-danger"></i>
+                                                </div>
+                                                <div class="media-body">
+                                                    <p class="text">Error on website analytics configurations</p>
+                                                    <span class="timestamp">Yesterday</span>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li class="footer"><a href="#" class="more">See all notifications</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                              
+                                <ul class="dropdown-menu user-menu menu-icon">
+                                    <li class="menu-heading">ACCOUNT SETTINGS</li>
+                                    <li><a href="#"><i class="icon-note"></i> <span>Basic</span></a></li>
+                                    <li><a href="#"><i class="icon-equalizer"></i> <span>Preferences</span></a></li>
+                                    <li><a href="#"><i class="icon-lock"></i> <span>Privacy</span></a></li>
+                                    <li><a href="#"><i class="icon-bell"></i> <span>Notifications</span></a></li>
+                                    <li class="menu-heading">BILLING</li>
+                                    <li><a href="#"><i class="icon-credit-card"></i> <span>Payments</span></a></li>
+                                    <li><a href="#"><i class="icon-printer"></i> <span>Invoices</span></a></li>
+                                    <li><a href="#"><i class="icon-refresh"></i> <span>Renewals</span></a></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <a href="/logout" class="icon-menu"><i class="icon-login"></i></a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div id="left-sidebar" class="sidebar col-12">
+            <div class="sidebar-scroll">
+                <div class="user-account">
+                    <img src="assets/images/user.png" class="rounded-circle user-photo" alt="User Profile Picture">
+                    <div class="dropdown">
+                        <span>Welcome,</span>
+                        <a href="#" class="user-name" data-toggle="dropdown"><strong>{{request.user}}</strong></a>                 
+                    </div>
+                    <hr>
+                    <ul class="row list-unstyled">
+                        <li class="col-4">
+                
+                        </li>
+                        <li class="col-4">
+                        
+                        </li>
+                        <li class="col-4">
+                     
+                        </li>
+                    </ul>
+                </div>
+                <!-- Nav tabs -->
+                <ul class="nav nav-tabs">
+                    <li class="nav-item"><a class="nav-link active" data-toggle="tab" href="#menu">Menu</a></li>
+               
+                </ul>
+    
+                <!-- Tab panes -->
+                <div class="tab-content p-l-0 p-r-0">
+                    <div class="tab-pane active" id="menu">
+                        <nav id="left-sidebar-nav" class="sidebar-nav">
+                            <ul id="main-menu" class="metismenu">
+                                <li>
+                                    <a href="/dashboard"><i class="icon-home"></i>
+                                        <span>Dashboard</span></a>
+                                    <ul>
+                
+                                    </ul>
+                                </li>
+                                <li>
+                                    <a href="/admin"><i class="icon-home"></i>
+                                        <span>Database Admin</span></a>
+                                    <ul>
+                
+                                    </ul>
+                                </li>
+                                <!-- <li>
+                                    <a href="/retrainmodel"><i class="icon-home"></i>
+                                        <span>Retrain Model</span></a>
+                                    <ul>
+                
+                                    </ul>
+                                </li> -->
+                                <li>
+                                    <a href="/predictions"><i class="icon-home"></i>
+                                        <span>Predictions</span></a>
+                                    <ul>
+                
+                                    </ul>
+                                </li>
+                                <li>
+                                    <a href="/healthdata"><i class="icon-home"></i>
+                                        <span>Health Data</span></a>
+                                    <ul>
+                
+                                    </ul>
+                                </li>
+                                <li>
+                                    <a href="/pigdatabase"><i class="icon-home"></i>
+                                        <span>Pig Database</span></a>
+                                    <ul>
+                
+                                    </ul>
+                                </li>
+            
+                                <li>
+                                    <a href="/swagger"><i class="icon-home"></i>
+                                        <span>IoT API</span></a>
+                                    <ul>
+                
+                                    </ul>
+                                </li>
+            
+                            </ul>
+                        </nav>
+                    </div>
+                    <div class="tab-pane p-l-15 p-r-15" id="Chat">
+                        <nav id="left-sidebar-nav" class="sidebar-nav">
+                            <ul id="main-menu" class="metismenu">
+                                <li>
+                                    <a href="#Dashboard" class="has-arrow"><i class="icon-home"></i>
+                                        <span>Dashboard</span></a>
+                                    <ul>
+                
+                                    </ul>
+                                </li>
+            
+                            </ul>
+                        </nav>
+                    </div>
+                    <div class="tab-pane p-l-15 p-r-15" id="setting">
+                        <nav id="left-sidebar-nav" class="sidebar-nav">
+                            <ul id="main-menu" class="metismenu">
+                                <li>
+                                    <a href="#Dashboard" class="has-arrow"><i class="icon-home"></i>
+                                        <span>Dashboard</span></a>
+                                    <ul>
+                
+                                    </ul>
+                                </li>
+            
+                            </ul>
+                        </nav>
+                    </div>
+                    <div class="tab-pane p-l-15 p-r-15" id="question">
+                        <nav id="left-sidebar-nav" class="sidebar-nav">
+                            <ul id="main-menu" class="metismenu">
+                                <li>
+                                    <a href="#Dashboard" class="has-arrow"><i class="icon-home"></i>
+                                        <span>Dashboard</span></a>
+                                    <ul>
+                
+                                    </ul>
+                                </li>
+            
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="main-content">
+            <div class="container-fluid">
+                <div class="block-header">
+                    <div class="row">
+                        <div class="col-lg-5 col-md-8 col-sm-12">
+                            <h2><a href="javascript:void(0);" class="btn btn-xs btn-link btn-toggle-fullwidth"><i
+                                        class="fa fa-arrow-left"></i></a> Pig Database</h2>
+                            <ul class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="/home"><i class="icon-home"></i></a></li>
+                                <li class="breadcrumb-item">Table</li>
+                                <li class="breadcrumb-item active">Pig Database</li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-7 col-md-4 col-sm-12 text-right">
+                            <div class="inlineblock text-center m-r-15 m-l-15 hidden-sm">
+                                <div class="sparkline text-left" data-type="line" data-width="8em" data-height="20px"
+                                    data-line-Width="1" data-line-Color="#00c5dc" data-fill-Color="transparent">
+                                    3,5,1,6,5,4,8,3</div>
+                                <span>Visitors</span>
+                            </div>
+                            <div class="inlineblock text-center m-r-15 m-l-15 hidden-sm">
+                                <div class="sparkline text-left" data-type="line" data-width="8em" data-height="20px"
+                                    data-line-Width="1" data-line-Color="#f4516c" data-fill-Color="transparent">
+                                    4,6,3,2,5,6,5,4</div>
+                                <span>Visits</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row clearfix">
+                
+                    <div class="col-lg-12">
+                        <div class="card">
+                            <div class="header">
+                                <h2 class="mb-3">Pig Health Data</h2>
+    
+                                <!-- Button to Open the Modal -->
+                                <button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addHealthDataModal">
+                                    Add Health Data
+                                </button>
+                            
+                            </div>
+                            <div class="body">
+                                <div class="table-responsive">
+                                    <table
+                                        class="table table-bordered table-striped table-hover dataTable js-exportable">
+                                        <thead>
+                                            <tr>
+                                                <th>Pig ID</th>
+                                                <th>Temperature (°C)</th>
+                                                <th>Heart Rate (bpm)</th>
+                                                <th>Respiratory Rate</th>
+                                                <th>Activity Level</th>
+                                                <th>Feeding Behavior</th>
+                                                <th>Recorded At</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for record in health_data %}
+                                            <tr>
+                                                <td>{{ record.pig.pig_id }}</td>
+                                                <td>{{ record.temperature }}</td>
+                                                <td>{{ record.heart_rate }}</td>
+                                                <td>{{ record.respiratory_rate }}</td>
+                                                <td>{{ record.activity_level }}</td>
+                                                <td>{{ record.feeding_behavior }}</td>
+                                                <td>{{ record.recorded_at }}</td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <th>Pig ID</th>
+                                                <th>Temperature (°C)</th>
+                                                <th>Heart Rate (bpm)</th>
+                                                <th>Respiratory Rate</th>
+                                                <th>Activity Level</th>
+                                                <th>Feeding Behavior</th>
+                                                <th>Recorded At</th>
+                                            </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Add Pig Modal -->
+        <div class="modal fade" id="addHealthDataModal" tabindex="-1" aria-labelledby="addHealthDataModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addHealthDataModalLabel">Add Health Data</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form method="post" action="{% url 'healthdata' %}">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label for="pig" class="form-label">Select Pig</label>
+                                <select class="form-control" id="pig" name="pig">
+                                    {% for pig in pigs %}
+                                        <option value="{{ pig.id }}">{{ pig.pig_id }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="temperature" class="form-label">Temperature (°C)</label>
+                                <input type="number" step="0.1" class="form-control" id="temperature" name="temperature" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="heart_rate" class="form-label">Heart Rate (bpm)</label>
+                                <input type="number" class="form-control" id="heart_rate" name="heart_rate" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="respiratory_rate" class="form-label">Respiratory Rate</label>
+                                <input type="number" class="form-control" id="respiratory_rate" name="respiratory_rate" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="activity_level" class="form-label">Activity Level</label>
+                                <input type="number" step="0.1" class="form-control" id="activity_level" name="activity_level" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="feeding_behavior" class="form-label">Feeding Behavior</label>
+                                <input type="number" step="0.1" class="form-control" id="feeding_behavior" name="feeding_behavior" required>
+                            </div>
+                            <button type="submit" class="btn btn-success">Save Record</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Javascript -->
+    <script src="assets/bundles/libscripts.bundle.js"></script>    
+    <script src="assets/bundles/vendorscripts.bundle.js"></script>
+    
+    <script src="assets/bundles/mainscripts.bundle.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/bundles/datatablescripts.bundle.js"></script>
+    <script src="assets/vendor/jquery-datatable/buttons/dataTables.buttons.min.js"></script>
+    <script src="assets/vendor/jquery-datatable/buttons/buttons.bootstrap4.min.js"></script>
+    <script src="assets/vendor/jquery-datatable/buttons/buttons.colVis.min.js"></script>
+    <script src="assets/vendor/jquery-datatable/buttons/buttons.html5.min.js"></script>
+    <script src="assets/vendor/jquery-datatable/buttons/buttons.print.min.js"></script>
+
+    <script src="assets/vendor/sweetalert/sweetalert.min.js"></script> <!-- SweetAlert Plugin Js -->
+
+
+    <script src="assets/bundles/mainscripts.bundle.js"></script>
+    <script src="assets/js/pages/tables/jquery-datatable.js"></script>
+</body>
+
+<!-- Mirrored from www.wrraptheme.com/templates/lucid/html/light/table-jquery-datatable.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 05 Feb 2025 15:35:07 GMT -->
+
+</html>

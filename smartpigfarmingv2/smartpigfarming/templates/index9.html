@@ -1,0 +1,498 @@
+{% load static %}
+{% load static i18n %}
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Smart Pig Farming</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="Premium Multipurpose Admin & Dashboard Template" name="description" />
+    <meta content="TaniaTech" name="author" />
+    <base href="{% static '/' %}">
+
+
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<!-- VENDOR CSS -->
+<link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/vendor/font-awesome/css/font-awesome.min.css">
+<link rel="stylesheet" href="assets/vendor/morrisjs/morris.css">
+
+<!-- MAIN CSS -->
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/color_skins.css">
+</head>
+<body class="theme-cyan">
+
+    <!-- Page Loader -->
+<div class="page-loader-wrapper">
+    <div class="loader">
+        <div class="m-t-30"><img src="assets/images/logo-icon.svg" width="48" height="48" alt="Lucid"></div>
+        <p>Please wait...</p>        
+    </div>
+</div>
+<!-- Overlay For Sidebars -->
+
+<div id="wrapper">
+
+    <nav class="navbar navbar-fixed-top">
+        <div class="container-fluid">
+            <div class="navbar-btn">
+                <button type="button" class="btn-toggle-offcanvas"><i class="lnr lnr-menu fa fa-bars"></i></button>
+            </div>
+
+            <div class="navbar-brand">
+                <a href="/dashboard"><img src="assets/images/logo-white.svg" alt="Lucid Logo"
+                        class="img-responsive logo"></a>
+            </div>
+
+            <div class="navbar-right">
+                <form id="navbar-search" class="navbar-form search-form">
+                    <input value="" class="form-control" placeholder="Search here..." type="text">
+                    <button type="button" class="btn btn-default"><i class="icon-magnifier"></i></button>
+                </form>
+
+                <div id="navbar-menu">
+                    <ul class="nav navbar-nav">
+                        <li>
+                         
+                        </li>
+                        <li>
+                       
+                        </li>
+                        <li>
+                    
+                        </li>
+                        <li>
+                          
+                        </li>
+                        <li class="dropdown">
+                         
+                            <ul class="dropdown-menu notifications">
+                                <li class="header"><strong>You have 4 new Notifications</strong></li>
+                                <li>
+                                    <a href="#">
+                                        <div class="media">
+                                            <div class="media-left">
+                                                <i class="icon-info text-warning"></i>
+                                            </div>
+                                            <div class="media-body">
+                                                <p class="text">Campaign <strong>Holiday Sale</strong> is nearly
+                                                    reach budget limit.</p>
+                                                <span class="timestamp">10:00 AM Today</span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#">
+                                        <div class="media">
+                                            <div class="media-left">
+                                                <i class="icon-like text-success"></i>
+                                            </div>
+                                            <div class="media-body">
+                                                <p class="text">Your New Campaign <strong>Holiday Sale</strong> is
+                                                    approved.</p>
+                                                <span class="timestamp">11:30 AM Today</span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#">
+                                        <div class="media">
+                                            <div class="media-left">
+                                                <i class="icon-pie-chart text-info"></i>
+                                            </div>
+                                            <div class="media-body">
+                                                <p class="text">Website visits from Twitter is 27% higher than last
+                                                    week.</p>
+                                                <span class="timestamp">04:00 PM Today</span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#">
+                                        <div class="media">
+                                            <div class="media-left">
+                                                <i class="icon-info text-danger"></i>
+                                            </div>
+                                            <div class="media-body">
+                                                <p class="text">Error on website analytics configurations</p>
+                                                <span class="timestamp">Yesterday</span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="footer"><a href="#" class="more">See all notifications</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                          
+                            <ul class="dropdown-menu user-menu menu-icon">
+                                <li class="menu-heading">ACCOUNT SETTINGS</li>
+                                <li><a href="#"><i class="icon-note"></i> <span>Basic</span></a></li>
+                                <li><a href="#"><i class="icon-equalizer"></i> <span>Preferences</span></a></li>
+                                <li><a href="#"><i class="icon-lock"></i> <span>Privacy</span></a></li>
+                                <li><a href="#"><i class="icon-bell"></i> <span>Notifications</span></a></li>
+                                <li class="menu-heading">BILLING</li>
+                                <li><a href="#"><i class="icon-credit-card"></i> <span>Payments</span></a></li>
+                                <li><a href="#"><i class="icon-printer"></i> <span>Invoices</span></a></li>
+                                <li><a href="#"><i class="icon-refresh"></i> <span>Renewals</span></a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="/logout" class="icon-menu"><i class="icon-login"></i></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="left-sidebar" class="sidebar col-12">
+        <div class="sidebar-scroll">
+            <div class="user-account">
+                <img src="assets/images/user.png" class="rounded-circle user-photo" alt="User Profile Picture">
+                <div class="dropdown">
+                    <span>Welcome,</span>
+                    <a href="#" class="user-name" data-toggle="dropdown"><strong>{{request.user}}</strong></a>                 
+                </div>
+                <hr>
+                <ul class="row list-unstyled">
+                    <li class="col-4">
+            
+                    </li>
+                    <li class="col-4">
+                    
+                    </li>
+                    <li class="col-4">
+                 
+                    </li>
+                </ul>
+            </div>
+            <!-- Nav tabs -->
+            <ul class="nav nav-tabs">
+                <li class="nav-item"><a class="nav-link active" data-toggle="tab" href="#menu">Menu</a></li>
+           
+            </ul>
+
+            <!-- Tab panes -->
+            <div class="tab-content p-l-0 p-r-0">
+                <div class="tab-pane active" id="menu">
+                    <nav id="left-sidebar-nav" class="sidebar-nav">
+                        <ul id="main-menu" class="metismenu">
+                            <li>
+                                <a href="/dashboard"><i class="icon-home"></i>
+                                    <span>Dashboard</span></a>
+                                <ul>
+            
+                                </ul>
+                            </li>
+                            <li>
+                                <a href="/admin"><i class="icon-home"></i>
+                                    <span>Database Admin</span></a>
+                                <ul>
+            
+                                </ul>
+                            </li>
+                            <!-- <li>
+                                <a href="/retrainmodel"><i class="icon-home"></i>
+                                    <span>Retrain Model</span></a>
+                                <ul>
+            
+                                </ul>
+                            </li> -->
+                            <li>
+                                <a href="/predictions"><i class="icon-home"></i>
+                                    <span>Predictions</span></a>
+                                <ul>
+            
+                                </ul>
+                            </li>
+                            <li>
+                                <a href="/healthdata"><i class="icon-home"></i>
+                                    <span>Health Data</span></a>
+                                <ul>
+            
+                                </ul>
+                            </li>
+                            <li>
+                                <a href="/pigdatabase"><i class="icon-home"></i>
+                                    <span>Pig Database</span></a>
+                                <ul>
+            
+                                </ul>
+                            </li>
+        
+                            <li>
+                                <a href="/swagger"><i class="icon-home"></i>
+                                    <span>IoT API</span></a>
+                                <ul>
+            
+                                </ul>
+                            </li>
+        
+                        </ul>
+                    </nav>
+                </div>
+                <div class="tab-pane p-l-15 p-r-15" id="Chat">
+                    <nav id="left-sidebar-nav" class="sidebar-nav">
+                        <ul id="main-menu" class="metismenu">
+                            <li>
+                                <a href="#Dashboard" class="has-arrow"><i class="icon-home"></i>
+                                    <span>Dashboard</span></a>
+                                <ul>
+            
+                                </ul>
+                            </li>
+        
+                        </ul>
+                    </nav>
+                </div>
+                <div class="tab-pane p-l-15 p-r-15" id="setting">
+                    <nav id="left-sidebar-nav" class="sidebar-nav">
+                        <ul id="main-menu" class="metismenu">
+                            <li>
+                                <a href="#Dashboard" class="has-arrow"><i class="icon-home"></i>
+                                    <span>Dashboard</span></a>
+                                <ul>
+            
+                                </ul>
+                            </li>
+        
+                        </ul>
+                    </nav>
+                </div>
+                <div class="tab-pane p-l-15 p-r-15" id="question">
+                    <nav id="left-sidebar-nav" class="sidebar-nav">
+                        <ul id="main-menu" class="metismenu">
+                            <li>
+                                <a href="#Dashboard" class="has-arrow"><i class="icon-home"></i>
+                                    <span>Dashboard</span></a>
+                                <ul>
+            
+                                </ul>
+                            </li>
+        
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div class="container-fluid">
+            <div class="block-header">
+                <div class="row">
+                    <div class="col-lg-5 col-md-8 col-sm-12">                        
+                        <h2><a href="javascript:void(0);" class="btn btn-xs btn-link btn-toggle-fullwidth"><i class="fa fa-arrow-left"></i></a>Dashboard</h2>
+                        <ul class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="/"><i class="icon-home"></i></a></li>                            
+                            <li class="breadcrumb-item active">IoT</li>
+                        </ul>
+                    </div>            
+                    <div class="col-lg-7 col-md-4 col-sm-12 text-right">
+                        <div class="inlineblock text-center m-r-15 m-l-15 hidden-sm">
+                            <div class="sparkline text-left" data-type="line" data-width="8em" data-height="20px" data-line-Width="1" data-line-Color="#00c5dc"
+                                data-fill-Color="transparent">3,5,1,6,5,4,8,3</div>
+                            <span>Visitors</span>
+                        </div>
+                        <div class="inlineblock text-center m-r-15 m-l-15 hidden-sm">
+                            <div class="sparkline text-left" data-type="line" data-width="8em" data-height="20px" data-line-Width="1" data-line-Color="#f4516c"
+                                data-fill-Color="transparent">4,6,3,2,5,6,5,4</div>
+                            <span>Visits</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row clearfix">
+                <div class="col-lg-4 col-md-6 col-md-12">
+                    <div class="card">
+                        <div class="body">
+                            <div class="clearfix">
+                                <div class="float-left">
+                                    <h6 class="mb-0">Total Pigs</h6>
+                                </div>
+                                <div class="float-right">
+                                    <button class="btn btn-outline-success" type="button">{{ total_pigs }}</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-md-12">
+                    <div class="card">
+                        <div class="body">
+                            <div class="clearfix">
+                                <div class="float-left">
+                                    <h6 class="mb-0">Total Predictions</h6>
+                                </div>
+                                <div class="float-right">
+                                    <button class="btn btn-outline-success" type="button">{{total_predictions}}</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-md-12">
+                    <div class="card">
+                        <div class="body">
+                            <div class="clearfix">
+                                <div class="float-left">
+                                    <h6 class="mb-0">Total Helath Data Records</h6>
+                                </div>
+                                <div class="float-right">
+                                    <button class="btn btn-outline-success" type="button">{{total_health_records}}</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row clearfix">
+                <div class="col-lg-6 col-md-4 col-sm-12">
+                    <div class="card appliances-grp ng-star-inserted">
+                        <div class="body clearfix">
+                            <div class="icon"><img alt="" src="assets/images/air-conditioner.png"></div>
+                            <div class="content">
+                                <h6>Highest Temperature Recorded <span class="text-success">On</span></h6>
+                                <p class="ng-star-inserted">Temprature <span class="text-warning">{{highest_temperature}}</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-4 col-sm-12">
+                    <div class="card appliances-grp ng-star-inserted">
+                        <div class="body clearfix">
+                            <div class="icon"><img alt="" src="assets/images/air-conditioner.png"></div>
+                            <div class="content">
+                                <h6>Highest Hearbeat Recorded <span class="text-success">On</span></h6>
+                                <p class="ng-star-inserted">Pulse <span class="text-warning">{{highest_pulse}}</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+               
+            </div>
+
+         
+
+            <div class="row clearfix">
+            
+                <div class="col-lg-6 col-md-4 col-sm-12">
+                    <div class="card overflowhidden number-chart">
+                        <div class="body">
+                            <div class="number">
+                                <h6>Average daily Temperature</h6>
+                            </div>
+                            <small class="text-muted">5% less than daily average</small>
+                        </div>
+                        <div id="sparkline2" class="text-center"></div>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-4 col-sm-12">
+                    <div class="card overflowhidden number-chart">
+                        <div class="body">
+                            <div class="number">
+                                <h6>Average Daily Heartbeats
+                                    
+                                </h6>
+                            </div>
+                            <small class="text-muted">15% less than daily average</small>
+                        </div>
+                        <div id="sparkline1" class="text-center"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row clearfix">
+                <!-- Top Pigs with Lowest Activity -->
+                <div class="col-lg-4 col-md-4 col-sm-12">
+                    <div class="card">
+                        <div class="header">
+                            <h2>Top Pigs with Lowest Activity</h2>
+                        </div>
+                        <div class="body">
+                            <ul class="list-unstyled basic-list">
+                                {% for pig in top_5_pigs_by_activity %}
+                                <li>
+                                    Pig ID: {{ pig.pig__pig_id }}
+                                    <span class="badge">Activity Level: {{ pig.activity_level }}</span>
+                                </li>
+                                {% empty %}
+                                <li>No data available</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            
+                <!-- Pigs with Highest Temperature -->
+                <div class="col-lg-4 col-md-4 col-sm-12">
+                    <div class="card">
+                        <div class="header">
+                            <h2>Pigs with Highest Temperature</h2>
+                        </div>
+                        <div class="body">
+                            <ul class="list-unstyled basic-list">
+                                {% for pig in top_5_pigs_by_temperature %}
+                                <li>
+                                    Pig ID: {{ pig.pig__pig_id }}
+                                    <span class="badge">Temperature: {{ pig.temperature }}°C</span>
+                                </li>
+                                {% empty %}
+                                <li>No data available</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            
+                <!-- Pigs with Highest Pulse -->
+                <div class="col-lg-4 col-md-4 col-sm-12">
+                    <div class="card">
+                        <div class="header">
+                            <h2>Pigs with Highest Pulse</h2>
+                        </div>
+                        <div class="body">
+                            <ul class="list-unstyled basic-list">
+                                {% for pig in top_5_pigs_by_heart_rate %}
+                                <li>
+                                    Pig ID: {{ pig.pig__pig_id }}
+                                    <span class="badge">Heart Rate: {{ pig.heart_rate }} BPM</span>
+                                </li>
+                                {% empty %}
+                                <li>No data available</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            
+        </div>
+    </div>
+    
+</div>
+
+<!-- Javascript -->
+<script src="assets/bundles/libscripts.bundle.js"></script>    
+<script src="assets/bundles/vendorscripts.bundle.js"></script>
+
+<script src="assets/bundles/morrisscripts.bundle.js"></script>
+<script src="assets/vendor/jquery-sparkline/js/jquery.sparkline.min.js"></script>
+<script src="assets/vendor/raphael/raphael-min.js"></script>
+
+<script src="assets/bundles/mainscripts.bundle.js"></script>
+<script src="assets/js/iot.js"></script>
+
+</body>
+
+<!-- Mirrored from www.wrraptheme.com/templates/lucid/html/light/index9.html by HTTrack Website Copier/3.x [XR&CO'2014], Wed, 05 Feb 2025 15:33:05 GMT -->
+</html>
